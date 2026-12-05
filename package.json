@@ -1,0 +1,13 @@
+{
+  "name": "grok-handshake-cli",
+  "version": "0.1.0",
+  "description": "Turn a plain-text handshake (Intent / Constraint / Next action) into a structured Grok Build task JSON. Zero dependencies.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "bin": { "grok-handshake": "src/cli.js" },
+  "files": ["src", "LICENSE", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "keywords": ["grok", "handshake", "cli", "task", "json"]
+}

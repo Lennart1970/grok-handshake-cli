@@ -1,0 +1,3 @@
+Intent: working CLI that turns a plain-text handshake into a structured Grok Build task JSON
+Constraint: MIT license, zero dependencies, public data only, open-source, Node >=18
+Next action: generate all working files, make sure tests pass, and package everything as a downloadable tar.gz
