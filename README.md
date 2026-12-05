@@ -1,7 +1,36 @@
 # grok-handshake-cli
 
-Turn a plain-text **handshake** (Intent / Constraint / Next action) into a structured **Grok Build task** JSON.
-Zero dependencies. Node >= 18. MIT.
+## What is this?
+
+A zero-dependency CLI that turns a plain-text handshake into structured JSON for Grok Build.
+
+The handshake is three labeled fields:
+
+```
+@grok handshake
+Intent: <what you want>
+Constraint: <limits>
+Next action: <what should happen next>
+```
+
+This replaces harnesses, plugins, and middle layers with pure intention.
+
+## Why
+
+Most agent tools add complexity. This keeps the interface to three fields so the intent stays clear and the interaction stays noise-free.
+
+## Example
+
+```bash
+echo '@grok handshake
+Intent: create a public CLI that parses handshakes
+Constraint: MIT, zero dependencies, public data only
+Next action: generate the code and repo' | node src/cli.js
+```
+
+## Recognition rule
+
+A message is a handshake when it contains "handshake" (case-insensitive) and the three labeled fields: Intent, Constraint, and Next action.
 
 ## Install
 
@@ -22,17 +51,11 @@ grok-handshake handshake.txt -o task.json -t "My task"
 Options: `-o/--out <file>`, `-t/--title <text>`, `--compact`, `-h/--help`, `-v/--version`.
 Exit codes: `0` ok, `1` invalid handshake (JSON error on stderr), `2` usage or I/O error.
 
-## Handshake format
-
-```
-Intent: working CLI that turns a plain-text handshake into a structured Grok Build task JSON
-Constraint: MIT license, zero dependencies, public data only, open-source, Node >=18
-Next action: generate all working files, make sure tests pass, and package everything as a downloadable tar.gz
-```
+## Parsing details
 
 - Labels are case-insensitive. Aliases: `Goal` = Intent, `Constraints` = Constraint, `Next` = Next action.
 - Separators `:`, `=` or `-` all work.
-- Lines without a label continue the previous field.
+- Lines without a label continue the previous field; other lines (like `@grok handshake`) are ignored.
 - Constraints split on commas, semicolons, newlines or bullets.
 
 ## Output
